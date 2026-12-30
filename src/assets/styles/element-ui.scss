@@ -1,0 +1,123 @@
+// cover some element-ui styles
+
+.el-breadcrumb__inner,
+.el-breadcrumb__inner a {
+  font-weight: 400 !important;
+}
+
+.el-upload {
+  input[type='file'] {
+    display: none !important;
+  }
+}
+
+.el-upload__input {
+  display: none;
+}
+
+// An inset outline snaps to device pixels like a border, without resizing the field.
+:is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner, .el-input-tag):not(
+  .el-input-group *
+) {
+  // Fade the hover color. Native focus and validation shadows must take over in the same frame.
+  outline-color: var(--el-input-border-color, var(--el-border-color));
+  transition-property: outline-color;
+
+  &:hover,
+  &.is-hovering,
+  .el-cascader:hover & {
+    outline-color: var(--el-input-hover-border-color, var(--el-border-color-hover));
+  }
+
+  &:not(
+    :focus-within,
+    .is-focus,
+    .is-focused,
+    .is-active,
+    .is-disabled,
+    .el-form-item.is-error *,
+    :is(.el-input, .el-textarea):is(.is-focus, .is-active, .is-disabled, .is-exceed) *,
+    :is(.el-input-number__increase, .el-input-number__decrease):hover ~ .el-input *
+  ) {
+    box-shadow: none;
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: -1px;
+  }
+}
+
+.cell {
+  .el-tag {
+    margin-right: 0px;
+  }
+}
+
+.small-padding {
+  .cell {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+.fixed-width {
+  .el-button--mini {
+    padding: 7px 10px;
+    width: 60px;
+  }
+}
+
+.status-col {
+  .cell {
+    padding: 0 10px;
+    text-align: center;
+
+    .el-tag {
+      margin-right: 0px;
+    }
+  }
+}
+
+// to fixed https://github.com/ElemeFE/element/issues/2461
+.el-dialog {
+  transform: none;
+  left: 0;
+  position: relative;
+  margin: 0 auto;
+}
+
+// refine element ui upload
+.upload-container {
+  .el-upload {
+    width: 100%;
+
+    .el-upload-dragger {
+      width: 100%;
+      height: 200px;
+    }
+  }
+}
+
+// dropdown
+.el-dropdown-menu {
+  a {
+    display: block;
+  }
+}
+
+// fix date-picker ui bug in filter-item
+.el-range-editor.el-input__inner {
+  display: inline-flex !important;
+}
+
+// to fix el-date-picker css style
+.el-range-separator {
+  box-sizing: content-box;
+}
+
+.el-menu--collapse > div > .el-submenu > .el-submenu__title .el-submenu__icon-arrow {
+  display: none;
+}
+
+.el-dropdown .el-dropdown-link {
+  color: var(--el-color-primary) !important;
+}

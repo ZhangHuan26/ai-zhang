@@ -1,0 +1,269 @@
+@use './theme';
+@use './mixin.scss';
+@use './transition.scss';
+@use './element-ui.scss';
+@use './sidebar.scss';
+@use './btn.scss';
+@use './ruoyi.scss';
+@use './component-sizes';
+@use './management-actions';
+@use './glass-tokens.css';
+@use './glass-theme';
+
+:root,
+html.dark {
+  --workspace-radius: var(--ui-radius-panel);
+  --workspace-inset: clamp(12px, 1.1vw, 18px);
+  --workspace-on-primary: var(--ui-on-accent);
+  --el-bg-color-page: var(--ui-canvas-base);
+  --el-bg-color: var(--ui-solid);
+  --el-bg-color-overlay: var(--ui-overlay);
+  --el-text-color-primary: var(--ui-text);
+  --el-text-color-regular: var(--ui-input-text);
+  --el-text-color-secondary: var(--ui-text-muted);
+  --el-text-color-placeholder: var(--ui-placeholder);
+  --el-text-color-disabled: var(--ui-disabled-text);
+  --el-border-color: var(--ui-control-border);
+  --el-border-color-light: var(--ui-divider);
+  --el-border-color-lighter: var(--ui-divider);
+  --el-fill-color: var(--ui-control-hover);
+  --el-fill-color-light: var(--ui-table-head);
+  --el-fill-color-lighter: var(--ui-control-hover);
+  --el-fill-color-blank: var(--ui-control-bg);
+  --el-disabled-bg-color: var(--ui-disabled-bg);
+  --el-disabled-border-color: var(--ui-divider);
+  --el-disabled-text-color: var(--ui-disabled-text);
+  --el-mask-color: var(--ui-mask);
+  --el-overlay-color-lighter: var(--ui-mask);
+  --el-border-radius-base: var(--ui-radius-control);
+  --el-box-shadow-light: var(--ui-overlay-shadow);
+
+  @each $kind,
+    $role
+      in (
+        primary: accent,
+        success: success,
+        warning: warning,
+        danger: danger,
+        error: danger,
+        info: info
+      )
+  {
+    --el-color-#{$kind}: var(--ui-#{$role});
+    @for $level from 1 through 9 {
+      --el-color-#{$kind}-light-#{$level}: color-mix(
+        in srgb,
+        var(--ui-#{$role}) #{100% - $level * 10%},
+        var(--ui-solid)
+      );
+    }
+    --el-color-#{$kind}-dark-2: color-mix(in srgb, var(--ui-#{$role}) 80%, var(--ui-text));
+  }
+}
+
+:where(.el-input, .el-textarea, .el-select, .el-date-editor, .el-input-tag) {
+  --el-border-color-hover: color-mix(in srgb, var(--el-color-primary) 70%, var(--el-border-color));
+}
+
+.el-loading-mask:not(.is-fullscreen) {
+  --el-mask-color: transparent;
+}
+
+.el-dialog,
+.el-drawer,
+.el-message-box,
+.el-popper.is-light {
+  background: var(--ui-glass-sheen) var(--ui-overlay);
+  border-color: var(--ui-glass-edge);
+  -webkit-backdrop-filter: var(--ui-glass-filter);
+  backdrop-filter: var(--ui-glass-filter);
+  box-shadow: var(--ui-overlay-shadow);
+}
+.el-select-dropdown,
+.el-dropdown-menu {
+  background-color: transparent;
+}
+.el-card {
+  --el-card-bg-color: var(--ui-surface-raised);
+  --el-card-border-color: var(--ui-glass-edge);
+  --el-card-border-radius: var(--ui-radius-panel);
+}
+.el-checkbox,
+.el-radio {
+  --el-checkbox-checked-icon-color: var(--ui-on-accent);
+}
+.el-radio__input.is-checked .el-radio__inner::after,
+.el-switch.is-checked .el-switch__action {
+  background: var(--ui-on-accent);
+}
+.el-pagination.is-background .el-pager li.is-active {
+  color: var(--ui-on-accent);
+}
+.el-button:is(.el-button--success, .el-button--warning, .el-button--danger, .el-button--info):not(
+    .is-plain,
+    .is-link,
+    .is-text
+  ) {
+  --el-button-text-color: var(--ui-on-status);
+  --el-button-hover-text-color: var(--ui-on-status);
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--ui-canvas);
+  color: var(--el-text-color-primary);
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(button, a, [role='button'], [tabindex='0']:not(input, textarea, select)):focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :is(input, textarea, select):focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.block {
+  display: block;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: ' ';
+    clear: both;
+    height: 0;
+  }
+}
+
+//main-container全局样式
+.app-container {
+  padding: clamp(14px, 2vw, 32px);
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.sub-navbar {
+  height: 50px;
+  line-height: 50px;
+  position: relative;
+  width: 100%;
+  text-align: right;
+  padding-right: 20px;
+  transition: 600ms ease position;
+  background: linear-gradient(
+    90deg,
+    rgba(32, 182, 249, 1) 0%,
+    rgba(32, 182, 249, 1) 0%,
+    rgba(33, 120, 241, 1) 100%,
+    rgba(33, 120, 241, 1) 100%
+  );
+
+  .subtitle {
+    font-size: 20px;
+    color: #fff;
+  }
+
+  &.draft {
+    background: #d0d0d0;
+  }
+
+  &.deleted {
+    background: #d0d0d0;
+  }
+}
+
+.link-type,
+.link-type:focus {
+  color: #337ab7;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(32, 160, 255);
+  }
+}
+
+.filter-container {
+  padding-bottom: 10px;
+
+  .filter-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 10px;
+  }
+}
